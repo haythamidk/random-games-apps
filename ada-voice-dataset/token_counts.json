@@ -1,0 +1,62 @@
+{
+ "Qwen/Qwen2.5-7B-Instruct": {
+  "raw_text_tokens": 23055,
+  "ada_reply_tokens": 23881,
+  "sft_total_tokens": 84927,
+  "sft_examples": 713,
+  "mean_len": 119.1,
+  "max_len": 350,
+  "p95_len": 192,
+  "vocab": 151643
+ },
+ "Qwen/Qwen3-8B": {
+  "raw_text_tokens": 23055,
+  "ada_reply_tokens": 23881,
+  "sft_total_tokens": 87779,
+  "sft_examples": 713,
+  "mean_len": 123.1,
+  "max_len": 354,
+  "p95_len": 196,
+  "vocab": 151643
+ },
+ "unsloth/Llama-3.1-8B-Instruct": {
+  "raw_text_tokens": 23010,
+  "ada_reply_tokens": 23836,
+  "sft_total_tokens": 99790,
+  "sft_examples": 713,
+  "mean_len": 140.0,
+  "max_len": 371,
+  "p95_len": 213,
+  "vocab": 128000
+ },
+ "mistralai/Mistral-7B-Instruct-v0.3": {
+  "raw_text_tokens": 25515,
+  "ada_reply_tokens": 26402,
+  "sft_total_tokens": 42565,
+  "sft_examples": 713,
+  "mean_len": 59.7,
+  "max_len": 334,
+  "p95_len": 138,
+  "vocab": 32768
+ },
+ "unsloth/Llama-3.2-3B-Instruct": {
+  "raw_text_tokens": 23010,
+  "ada_reply_tokens": 23836,
+  "sft_total_tokens": 99790,
+  "sft_examples": 713,
+  "mean_len": 140.0,
+  "max_len": 371,
+  "p95_len": 213,
+  "vocab": 128000
+ },
+ "microsoft/Phi-3.5-mini-instruct": {
+  "raw_text_tokens": 26698,
+  "ada_reply_tokens": 27616,
+  "sft_total_tokens": 97439,
+  "sft_examples": 713,
+  "mean_len": 136.7,
+  "max_len": 426,
+  "p95_len": 219,
+  "vocab": 32000
+ }
+}
