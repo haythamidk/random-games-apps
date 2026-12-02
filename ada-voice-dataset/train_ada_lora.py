@@ -1,8 +1,8 @@
-"""QLoRA fine-tune of an instruct model on ADA (Satisfactory) lines.
+"""LoRA fine-tune of Qwen2.5-1.5B-Instruct on ADA (Satisfactory) lines (add --quant4 for 4-bit QLoRA on bigger models).
 
 Built for Kaggle "GPU T4 x2" (2 x 16GB, fp16 only, no bf16 / flash-attn).
 Run:   accelerate launch --num_processes 2 train_ada_lora.py --data_dir /kaggle/input/<dataset>
-Smoke: python train_ada_lora.py --data_dir . --model Qwen/Qwen2.5-0.5B-Instruct --no_4bit --no_fp16 --max_steps 2
+Smoke: python train_ada_lora.py --data_dir . --no_fp16 --max_steps 2 --bs 2 --accum 1
 
 Loss is computed ONLY on the assistant (ADA) tokens, never on the system/user prompt.
 """
@@ -15,20 +15,21 @@ from transformers import (AutoModelForCausalLM, AutoTokenizer, DataCollatorForSe
 from peft import LoraConfig, get_peft_model, prepare_model_for_kbit_training
 
 ap = argparse.ArgumentParser()
-ap.add_argument("--model", default="Qwen/Qwen2.5-7B-Instruct")
+ap.add_argument("--model", default="Qwen/Qwen2.5-1.5B-Instruct")
 ap.add_argument("--data_dir", required=True)
 ap.add_argument("--out", default="/kaggle/working/ada-lora")
-ap.add_argument("--epochs", type=float, default=3)
+ap.add_argument("--epochs", type=float, default=4)
 ap.add_argument("--lr", type=float, default=2e-4)
 ap.add_argument("--max_len", type=int, default=512)
 ap.add_argument("--bs", type=int, default=8)
 ap.add_argument("--accum", type=int, default=2)
 ap.add_argument("--rank", type=int, default=16)
 ap.add_argument("--max_steps", type=int, default=-1)
-ap.add_argument("--no_4bit", action="store_true")
+ap.add_argument("--quant4", action="store_true", help="4-bit QLoRA (only needed for 7B+)")
 ap.add_argument("--no_fp16", action="store_true")
 ap.add_argument("--seed", type=int, default=7)
 args = ap.parse_args()
+args.no_4bit = not args.quant4
 set_seed(args.seed)
 
 local_rank = int(os.environ.get("LOCAL_RANK", 0))

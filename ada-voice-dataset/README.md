@@ -13,7 +13,7 @@ Whisper `medium.en` was run on all 75 audio files the wiki hosts, only to verify
 | `other_speakers.jsonl` | the `???` (SAM) voice, NOT in the ADA set |
 | `audio_verification.csv`, `whisper_transcripts.json` | whisper vs wiki per audio file |
 | `token_counts.json` | real tokenizer counts per candidate model |
-| `train_ada_lora.py`, `kaggle_ada_finetune.ipynb` | QLoRA training for Kaggle 2x T4 |
+| `train_ada_lora.py`, `kaggle_ada_finetune.ipynb` | LoRA training for Kaggle 2x T4 |
 | `pipeline/` | scripts that built all of this |
 
 ## Coverage
@@ -26,6 +26,7 @@ Whisper `medium.en` was run on all 75 audio files the wiki hosts, only to verify
 Qwen2.5-7B: 23.9k tokens of ADA replies, 84.9k with chat template. Llama-3.1: 99.8k. Longest example 350 tokens.
 
 ## Model pick
-Qwen2.5-7B-Instruct, QLoRA r=16, 3 epochs, lr 2e-4, DDP on 2x T4. Data is tiny so it trains in minutes.
-Alternative: unsloth/Llama-3.1-8B-Instruct (ungated mirror).
-Note: the train script was smoke tested on CPU (tiny model). The 4-bit + 2 GPU path is untested until it runs on Kaggle.
+Qwen2.5-1.5B-Instruct, LoRA r=16 (fp16, no quantization), up to 4 epochs (best val loss kept), lr 2e-4, DDP on 2x T4.
+Data is tiny (~24k ADA tokens), so a small model is enough and trains in minutes.
+Bigger options: Qwen2.5-3B / 7B (`--model ... --quant4` for 7B), or unsloth/Llama-3.1-8B-Instruct.
+Note: the script was smoke tested on CPU only. The 2 GPU (DDP, fp16) run is untested until it runs on Kaggle.
